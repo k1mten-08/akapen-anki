@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1113);--ink:light-dark(#25171a,#f8eaec);--sub:light-dark(#6d5559,#c5a9ae);--red:#d4213d;--pen:light-dark(#cc1735,#ff8193);--tint:light-dark(#ffe9ec,#3a1d23);--line:light-dark(#e6cfd3,#573840);--card:light-dark(#fff,#281a1d);--mark:light-dark(#ffe75c,#75610a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1113);--ink:light-dark(#25171a,#f8eaec);--sub:light-dark(#6d5559,#c5a9ae);--red:#d4213d;--pen:light-dark(#cc1735,#ff8193);--tint:light-dark(#f3f1f1,#2b2426);--line:light-dark(#e6cfd3,#573840);--card:light-dark(#fff,#281a1d);--mark:light-dark(#ffe75c,#75610a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -20,7 +20,7 @@ header{background:var(--red);color:#fff}
 .hero{background:var(--red);color:#fff;padding-block:12px 36px}.hero p{margin-top:8px;max-width:60ch}
 main{padding-block:28px 80px}
 button,.file{font:700 15px/1.3 sans-serif;font-family:inherit;min-height:44px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--pen)}button:disabled{opacity:.5;cursor:default}
+button:hover{border-color:var(--sub)}button:disabled{opacity:.5;cursor:default}
 .go{background:var(--red);border-color:var(--red);color:#fff}.hero .go,.hero button{background:#fff;color:#b0142d;border-color:#fff}
 .txt{border-color:transparent;background:none;color:var(--pen);padding-inline:8px}
 :focus-visible{outline:3px solid light-dark(#2456d6,#9dbbff);outline-offset:2px}header :focus-visible,.hero :focus-visible{outline-color:#fff}
@@ -56,8 +56,7 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:m
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 18px;font-weight:700;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
 .note{background:var(--mark);color:light-dark(#25171a,#fff);padding:10px 14px;border-radius:8px;font-size:15px}
 .empty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
-.demo{position:relative;border:0;padding:26px 24px;background:light-dark(#fff,#fff);color:#25171a;border-radius:6px;box-shadow:0 0 0 1px #e6cfd3,7px 8px 0 var(--tint);text-align:left;overflow:hidden;font:600 19px/40px "Klee One",serif;width:100%}.demo i{font-style:normal;color:#e8405a}
-.demo::after{content:"";position:absolute;inset:0 0 0 0;background:#e8405a;mix-blend-mode:multiply;opacity:1;transition:translate .5s;translate:0 42%}.demo.on::after{translate:0 86%}
+.demo{position:relative;border:0;padding:26px 24px;background:light-dark(#fff,#fff);color:#25171a;border-radius:6px;box-shadow:0 0 0 1px #e6cfd3,7px 8px 0 var(--tint);text-align:left;overflow:hidden;font:600 19px/40px "Klee One",serif;width:100%}.demo i{font-style:normal;background:#ffe75c;color:transparent;border-radius:3px;padding:3px 4px;transition:color .3s}.demo.on i{color:#25171a}
 @media(max-width:640px){.empty{grid-template-columns:1fr}.empty .demo{order:-1}.list li{gap:6px}.score svg{width:84px;height:78px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -187,7 +186,7 @@ const V={
 home(){
   const bs=Object.entries(D.books).sort((a,b)=>(b[1].at||0)-(a[1].at||0)),bad=qs().filter(q=>q.st?.last&&q.st.last!='ok'&&D.books[q.book]).length;
   if(!bs.length)return`<main class="in st">${memNote()}<div class="empty"><div class="st"><h1>問題を作って、答案は赤ペンに任せる</h1><p>単語も選択問題も記述もまとめて一冊に。記述はGeminiが採点基準ごとに点をつけて、足りないところを教える。</p><div class="row">${btn('newbook','問題集を作る','go')}${btn('seed','サンプルで試す')}${btn('backup','バックアップから戻す')}</div></div>
-  <button class="demo" data-a="demo" aria-label="赤シートを動かす">光合成は<i>葉緑体</i>で行われる。<br>光エネルギーを使って、<br><i>二酸化炭素</i>と水から<br><i>有機物</i>をつくり、<br><i>酸素</i>を放出する。</button></div></main>`;
+  <button class="demo" data-a="demo" aria-label="隠れた答えを表示する">光合成は<i>葉緑体</i>で行われる。<br>光エネルギーを使って、<br><i>二酸化炭素</i>と水から<br><i>有機物</i>をつくり、<br><i>酸素</i>を放出する。<br><small style="font:500 14px/1.6 sans-serif;color:#6d5559">タップで答えを表示</small></button></div></main>`;
   return topbar('問題集','',btn('newbook','問題集を作る')+btn('backup','バックアップ')+(bad?btn('allbad',`間違えた${bad}問をまとめて復習`):''))+`<main class="in st">${memNote()}${bs.length>5?`<input type="search" ${val('find')} value="${esc(S.find)}" placeholder="問題集を探す" aria-label="問題集を探す">`:''}<div class="books" id="books">${bookCards(bs)}</div></main>`},
 book(){
   const b=D.books[S.book],a=qs(S.book);S.pick=pool().length;
